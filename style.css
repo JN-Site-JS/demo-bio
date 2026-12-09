@@ -1,0 +1,287 @@
+/* =========================================================================
+   BASE COMUM — usada por todos os templates.
+   As cores e fontes vêm de variáveis (--primaria, --fonte-titulos...) que o
+   gerar.py escreve no <head> a partir do config.json.
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  font-family: var(--fonte-texto), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3 {
+  font-family: var(--fonte-titulos), Georgia, serif;
+  line-height: 1.12;
+  margin: 0 0 .5em;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+a { color: var(--primaria-texto); }
+:focus-visible { outline: 3px solid var(--primaria); outline-offset: 3px; }
+
+.container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.secao { padding-block: clamp(4rem, 9vw, 6.5rem); }
+[id] { scroll-margin-top: 4.5rem; }  /* o topo fixo não cobre o título ao clicar no menu */
+
+.secao-topo { max-width: 640px; margin-bottom: 2.75rem; }
+.secao-topo.centro { margin-inline: auto; text-align: center; }
+.secao-topo p:not(.chamada) { color: var(--texto-suave); font-size: 1.1rem; }
+.chamada {
+  font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--primaria-texto); margin-bottom: .8rem;
+}
+
+/* ---------- Botões ---------- */
+.botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 3.1rem; padding: .8rem 1.6rem; border-radius: 999px;
+  font: 600 1rem/1.2 var(--fonte-texto), system-ui, sans-serif;
+  text-decoration: none; text-align: center;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background-color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 1.3em; height: 1.3em; flex: none; }
+.btn-primario {
+  background: var(--primaria); color: var(--sobre-primaria);
+  box-shadow: 0 10px 24px -12px var(--primaria);
+}
+.btn-contorno { border-color: currentColor; color: inherit; background: transparent; }
+.btn-pequeno { min-height: 2.6rem; padding: .5rem 1.15rem; font-size: .92rem; }
+.btn-grande { min-height: 3.6rem; padding: 1rem 2.2rem; font-size: 1.1rem; }
+
+/* ---------- Ícones e listas ---------- */
+.ic {
+  width: 1.25rem; height: 1.25rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.lista-check { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .65rem; }
+.lista-check li { display: flex; gap: .65rem; align-items: flex-start; }
+.lista-check .ic { color: var(--primaria-texto); margin-top: .22rem; }
+
+/* ---------- Topo + menu ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--fundo) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 8%, transparent);
+}
+.topo-conteudo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.logo {
+  display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--texto);
+  font: 700 1.2rem/1.1 var(--fonte-titulos), Georgia, serif;
+}
+.logo img { height: 2.6rem; width: auto; }
+.logo small {
+  display: block; margin-top: .15rem;
+  font: 400 .78rem/1.2 var(--fonte-texto), system-ui, sans-serif; color: var(--texto-suave);
+}
+.menu { display: flex; align-items: center; gap: 1.6rem; }
+.menu a:not(.btn) { color: var(--texto); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.menu a:not(.btn):hover { color: var(--primaria-texto); }
+.menu-botao {
+  display: none; width: 2.9rem; height: 2.9rem; align-items: center; justify-content: center;
+  border: 0; border-radius: .6rem; background: transparent; color: var(--texto); cursor: pointer;
+}
+.menu-botao .ic { width: 1.6rem; height: 1.6rem; }
+@media (max-width: 860px) {
+  .menu-botao { display: inline-flex; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: .5rem 1.25rem 1.5rem; background: var(--fundo);
+    box-shadow: 0 20px 30px -20px rgba(0, 0, 0, .3);
+  }
+  .menu.aberto { display: flex; }
+  .menu a:not(.btn) { padding: .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--texto) 8%, transparent); }
+  .menu .btn { margin-top: 1rem; }
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
+  width: 3.75rem; height: 3.75rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25d366; color: #fff;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, .4);
+  transition: transform .2s;
+}
+.whats-flutuante:hover { transform: scale(1.08); }
+.whats-flutuante svg { width: 2.1rem; height: 2.1rem; }
+
+/* ---------- Depoimentos ---------- */
+.depoimentos-grade { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.depoimento {
+  margin: 0; padding: 1.75rem; border-radius: 1.25rem; display: flex; flex-direction: column;
+  background: var(--fundo); border: 1px solid color-mix(in srgb, var(--texto) 9%, transparent);
+}
+.estrelas { color: #b45309; letter-spacing: .15em; font-size: 1.05rem; margin-bottom: .75rem; }
+.depoimento blockquote { margin: 0 0 1.5rem; flex: 1; }
+.depoimento blockquote p { margin: 0; }
+.depoimento figcaption { display: flex; align-items: center; gap: .8rem; line-height: 1.3; }
+.depoimento small { display: block; color: var(--texto-suave); font-size: .85rem; }
+.avatar {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-weight: 600; font-size: .95rem;
+  background: var(--secundaria); color: var(--sobre-secundaria);
+}
+
+/* ---------- FAQ (usa <details>: abre e fecha sem JavaScript) ---------- */
+.faq-layout { display: grid; gap: 1rem 4rem; }
+@media (min-width: 900px) { .faq-layout { grid-template-columns: .8fr 1.2fr; align-items: start; } }
+.faq-lista { display: grid; gap: .75rem; }
+.faq-item {
+  border-radius: 1rem; background: var(--fundo-alt);
+  border: 1px solid color-mix(in srgb, var(--texto) 7%, transparent);
+}
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 1.15rem 3rem 1.15rem 1.35rem; position: relative;
+  font-weight: 600;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; position: absolute; right: 1.25rem; top: 50%; translate: 0 -50%;
+  font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--primaria-texto); transition: rotate .2s;
+}
+.faq-item[open] summary::after { rotate: 45deg; }
+.faq-item p { padding: 0 1.35rem 1.25rem; margin: 0; color: var(--texto-suave); }
+
+/* ---------- Contato ---------- */
+.contato-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.contato-lista li { display: flex; gap: .9rem; align-items: flex-start; }
+.contato-lista .ic { margin-top: .3rem; opacity: .85; }
+.contato-lista small {
+  display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75;
+}
+.contato-lista div > span, .contato-lista div > a { display: block; }
+.contato-lista a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+
+/* ---------- Mapa (carrega só ao clicar) ---------- */
+.mapa {
+  position: relative; min-height: 320px; height: 100%; border-radius: 1.25rem; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    linear-gradient(color-mix(in srgb, var(--primaria) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, color-mix(in srgb, var(--primaria) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--fundo-alt);
+}
+.mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mapa-botao {
+  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+  padding: .85rem 1.5rem; border: 0; border-radius: 999px;
+  font: 600 1rem var(--fonte-texto), system-ui, sans-serif;
+  background: var(--primaria); color: var(--sobre-primaria);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .4);
+}
+
+/* ---------- Rodapé e aviso de demo ---------- */
+.rodape { background: var(--escuro); color: var(--sobre-escuro); padding-block: 2rem 6rem; font-size: .9rem; }
+.rodape-conteudo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.rodape p { margin: 0; opacity: .85; }
+.aviso-demo {
+  background: var(--escuro); color: var(--sobre-escuro);
+  text-align: center; font-size: .8rem; padding: .45rem 1rem; letter-spacing: .02em;
+}
+
+/* =========================================================================
+   TEMPLATE: LINK NA BIO — uma coluna, feito para o celular (Instagram/TikTok)
+   ========================================================================= */
+body.bio {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--primaria) 28%, transparent), transparent 45%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--secundaria) 55%, transparent), transparent 50%),
+    var(--fundo);
+  background-attachment: fixed;
+}
+.bio-pagina { width: min(520px, 100% - 2rem); margin: 0 auto; padding: 1.25rem 0 6rem; display: grid; gap: 1rem; }
+.bio-cartao {
+  background: color-mix(in srgb, var(--fundo) 82%, #fff); border-radius: 1.5rem; padding: 1.5rem;
+  box-shadow: 0 20px 40px -28px rgba(0,0,0,.35); border: 1px solid color-mix(in srgb, var(--texto) 6%, transparent);
+}
+.bio-topo { text-align: center; padding-top: 0; overflow: hidden; }
+.bio-capa {
+  height: 96px; margin: 0 -1.5rem;
+  background: linear-gradient(120deg, var(--primaria), var(--secundaria));
+}
+.bio-avatar {
+  width: 112px; height: 112px; margin: -56px auto .75rem; border-radius: 50%; object-fit: cover;
+  border: 5px solid color-mix(in srgb, var(--fundo) 82%, #fff); box-shadow: 0 10px 25px -10px rgba(0,0,0,.4);
+}
+.bio-topo h1 { font-size: 1.75rem; margin-bottom: .15rem; }
+.bio-slogan { color: var(--primaria-texto); font-weight: 600; margin-bottom: .6rem; }
+.bio-desc { color: var(--texto-suave); font-size: .98rem; margin-bottom: 1.1rem; }
+.bio-sociais { display: flex; justify-content: center; gap: .6rem; }
+.bio-sociais a {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--fundo-alt); color: var(--texto); transition: background-color .2s, color .2s;
+}
+.bio-sociais a:hover { background: var(--primaria); color: var(--sobre-primaria); }
+.bio-sociais svg { width: 1.3rem; height: 1.3rem; }
+
+.bio-links { display: grid; gap: .7rem; }
+.bio-link {
+  display: flex; align-items: center; gap: .9rem; padding: .85rem 1.1rem; min-height: 4rem;
+  border-radius: 1.1rem; text-decoration: none; color: var(--texto); font-weight: 600;
+  background: color-mix(in srgb, var(--fundo) 82%, #fff);
+  border: 1px solid color-mix(in srgb, var(--texto) 8%, transparent);
+  box-shadow: 0 10px 24px -20px rgba(0,0,0,.4); transition: transform .2s, box-shadow .2s;
+}
+.bio-link:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -20px rgba(0,0,0,.45); }
+.bio-link-icone {
+  width: 2.6rem; height: 2.6rem; flex: none; border-radius: .8rem; display: grid; place-items: center; font-size: 1.3rem;
+  background: var(--fundo-alt);
+}
+.bio-link-icone svg { width: 1.6rem; height: 1.6rem; }
+.bio-link-texto { flex: 1; line-height: 1.3; }
+.bio-link small { display: block; font-weight: 400; font-size: .85rem; color: var(--texto-suave); }
+.bio-link .seta { color: var(--texto-suave); }
+.bio-link.principal { background: var(--primaria); color: var(--sobre-primaria); border-color: transparent; }
+.bio-link.principal small { color: inherit; opacity: .85; }
+.bio-link.principal .bio-link-icone { background: color-mix(in srgb, var(--sobre-primaria) 18%, transparent); }
+
+.bio-bloco h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+.bio-bloco > p { color: var(--texto-suave); }
+.bio-bloco > p:last-child { margin-bottom: 0; }
+.bio-servicos { list-style: none; margin: 0; padding: 0; display: grid; }
+.bio-servicos li {
+  display: flex; align-items: center; gap: .8rem; padding: .8rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--texto) 15%, transparent);
+}
+.bio-servicos li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bio-servico-icone { font-size: 1.3rem; }
+.bio-servico-nome { flex: 1; font-weight: 600; line-height: 1.3; }
+.bio-servico-nome small { display: block; font-weight: 400; color: var(--texto-suave); font-size: .85rem; }
+.bio-servicos strong { color: var(--primaria-texto); white-space: nowrap; }
+
+.bio-depoimento { margin: 0 0 1rem; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--fundo-alt); }
+.bio-depoimento:last-child { margin-bottom: 0; }
+.bio-depoimento .estrelas { margin-bottom: .3rem; font-size: .9rem; }
+.bio-depoimento blockquote { margin: 0 0 .4rem; }
+.bio-depoimento p { margin: 0; font-size: .97rem; }
+.bio-depoimento figcaption { font-size: .85rem; color: var(--texto-suave); }
+
+.bio-bloco .faq-item { margin-bottom: .6rem; }
+.bio-bloco .faq-item:last-child { margin-bottom: 0; }
+.bio-bloco .contato-lista { margin-bottom: 1.25rem; }
+.bio-bloco .contato-lista .ic { color: var(--primaria-texto); }
+.bio-bloco .mapa { min-height: 220px; height: auto; }
+
+.bio-rodape { text-align: center; font-size: .85rem; color: var(--texto-suave); }
+.bio-rodape p { margin: 0 0 .25rem; }
